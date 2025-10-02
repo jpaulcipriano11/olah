@@ -31,7 +31,7 @@ app.get('/', (req, res) => {
   res.sendFile(path.join(__dirname, 'public', 'index.html'));
 });
 
-// Socket.IO for Chat (placeholder for now)
+// Socket.IO for Chat
 io.on('connection', (socket) => {
   console.log('💬 A user connected to Olah chat');
   socket.on('disconnect', () => {
