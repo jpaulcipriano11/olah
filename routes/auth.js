@@ -33,18 +33,6 @@ router.post('/register', async (req, res) => {
     const user = new User({ firstName, lastName, email, password: hashedPassword });
     await user.save();
 
-    // Send Welcome Email
-    const templatePath = path.join(__dirname, '../views/email-templates/welcome.html');
-    let html = fs.readFileSync(templatePath, 'utf8');
-    html = html.replace('{{firstName}}', firstName);
-
-    await transporter.sendMail({
-      from: process.env.EMAIL_USER,
-      to: email,
-      subject: 'Welcome to Olah!',
-      html
-    });
-
     res.status(201).json({ msg: 'Welcome to Olah! Registration successful!' });
   } catch (err) {
     res.status(500).json({ error: err.message });
