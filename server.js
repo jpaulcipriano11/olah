@@ -21,25 +21,25 @@ app.use(express.static('public'));
 const authRoutes = require('./routes/auth');
 app.use('/auth', authRoutes);
 
-// Connect to DB
+// Connect to MongoDB
 mongoose.connect(process.env.MONGO_URI)
-  .then(() => console.log('✅ MongoDB connected'))
-  .catch(err => console.log('❌ DB Error:', err));
+  .then(() => console.log('✅ MongoDB connected successfully'))
+  .catch(err => console.log('❌ MongoDB connection error:', err));
 
 // Main Page
 app.get('/', (req, res) => {
   res.sendFile(path.join(__dirname, 'public', 'index.html'));
 });
 
-// Socket.IO (for future chat)
+// Socket.IO for Chat (placeholder for now)
 io.on('connection', (socket) => {
-  console.log('💬 A user connected to Olah Chat');
+  console.log('💬 A user connected to Olah chat');
   socket.on('disconnect', () => {
-    console.log('💬 User disconnected');
+    console.log('💬 A user disconnected');
   });
 });
 
 const PORT = process.env.PORT || 10000;
 server.listen(PORT, () => {
-  console.log(`🎉 Olah is live on port ${PORT}`);
+  console.log(`🎉 Olah is running on port ${PORT}`);
 });
